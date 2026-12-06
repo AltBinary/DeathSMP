@@ -1,0 +1,31 @@
+death:
+  spectator-mode: true
+  broadcast: "&4☠ &c%player% died at &f%x%, %y%, %z% &cin &f%world%&c."
+
+death-core:
+  drop-chance: 0.15
+  flight-seconds: 60
+  resistance-seconds: 60
+  slow-falling-seconds-after-flight: 5
+  pvp-disables-flight: true
+  particle: END_ROD
+
+wisdom:
+  damage-per-level: 0.25
+  bonus-xp-per-hit: 1
+  heal-kill-chance: 0.15
+  heal-amount: 4.0
+  tome-anvil-level-cost: 5
+
+revive:
+  gui-title: "&5Choose a soul to revive"
+  recipe:
+    enabled: true
+    key-material: EMERALD
+
+blood-moon:
+  enabled: true
+  every-nights: 5
+  soul-shard-drop-chance: 0.08
+  mob-speed-amplifier: 0
+  mob-strength-amplifier: 0

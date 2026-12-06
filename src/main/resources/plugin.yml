@@ -1,0 +1,20 @@
+name: CoreHavoc
+version: '${version}'
+main: com.corehavoc.CoreHavoc
+api-version: '1.21'
+author: CoreHavoc
+description: Hardcore survival mechanics, custom items, and Blood Moon events.
+
+commands:
+  corehavoc:
+    description: CoreHavoc admin and revive commands.
+    usage: /corehavoc <give|revive|reload>
+    permission: corehavoc.admin
+
+permissions:
+  corehavoc.admin:
+    description: Allows administration of CoreHavoc.
+    default: op
+  corehavoc.revive:
+    description: Allows reviving players with a Revive Totem.
+    default: true
