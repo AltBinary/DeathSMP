@@ -1,33 +1,45 @@
-package com.corehavoc.listeners;
+package com.prizmnodes.corehavoc.listeners;
 
-import com.corehavoc.CoreHavoc;
-import com.corehavoc.tasks.DeathCoreFlightTask;
+import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.inventory.ItemStack;
 
-public final class CombatListener implements Listener {
-    private final CoreHavoc plugin;
+import java.util.List;
 
-    public CombatListener(CoreHavoc plugin) {
-        this.plugin = plugin;
-    }
+public class CombatListener implements Listener {
 
-    @EventHandler(ignoreCancelled = true)
-    public void onPlayerDamaged(EntityDamageByEntityEvent event) {
-        if (!plugin.getConfig().getBoolean("death-core.pvp-disables-flight", true)) return;
-        if (!(event.getEntity() instanceof Player victim)) return;
+    @EventHandler
+    public void onEntityDamage(EntityDamageByEntityEvent event) {
+        if (!(event.getDamager() instanceof Player)) return;
+        Player attacker = (Player) event.getDamager();
+        ItemStack weapon = attacker.getInventory().getItemInMainHand();
 
-        Player attacker = null;
-        if (event.getDamager() instanceof Player player) attacker = player;
-        else if (event.getDamager() instanceof Projectile projectile
-                && projectile.getShooter() instanceof Player player) attacker = player;
+        if (!weapon.hasItemMeta() || !weapon.getItemMeta().hasLore()) return;
+        List<String> lore = weapon.getItemMeta().getLore();
+        String loreString = lore.toString();
 
-        if (attacker != null) {
-            DeathCoreFlightTask.cancelForCombat(plugin, attacker);
-            DeathCoreFlightTask.cancelForCombat(plugin, victim);
+        // Handle 'w1sdom' enchantment multiplier
+        if (loreString.contains("w1sdom")) {
+            event.setDamage(event.getDamage() * 1.25); // 25% damage boost
+            attacker.giveExp(1);
+        }
+
+        // Handle 'Vampiric' custom weapon perk
+        if (loreString.contains("Vampiric")) {
+            double damageDealt = event.getFinalDamage();
+            double healAmount = damageDealt * 0.15; // Heals 15% of damage dealt
+            
+            double currentHealth = attacker.getHealth();
+            double maxHealth = attacker.getMaxHealth();
+            
+            if (currentHealth + healAmount <= maxHealth) {
+                attacker.setHealth(currentHealth + healAmount);
+            } else {
+                attacker.setHealth(maxHealth);
+            }
         }
     }
 }

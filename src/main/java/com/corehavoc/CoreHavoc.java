@@ -36,6 +36,7 @@ public final class CoreHavoc extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new WisdomListener(this), this);
         getServer().getPluginManager().registerEvents(new ReviveListener(this), this);
         getServer().getPluginManager().registerEvents(new BloodMoonListener(this), this);
+        getServer().getPluginManager().registerEvents(new HardCoreListener(), this);
 
         getCommand("corehavoc").setExecutor(new CoreHavocCommand(this));
         new BloodMoonTask(this).runTaskTimer(this, 20L, 20L);
